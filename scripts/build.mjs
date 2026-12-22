@@ -307,7 +307,7 @@ const ABOUT = {
     ["EDUCATION", "Master MIAGE", "Université Toulouse Capitole"],
     ["EXPERIENCE", "4 years of work-study", "NOBATEK/INEF4 and Cegedim Assurances"],
     ["ENTREPRENEURSHIP", "Co-founder of Besta", "A digital product studio"],
-    ["INDEPENDENT PRODUCT", "Building Cueflow", "A macOS & Windows app for DJs"],
+    ["INDEPENDENT PRODUCT", "Founder of Cueflow", "Three apps for DJs, built solo"],
   ],
   now: "Open to full-stack developer opportunities",
 };
@@ -359,16 +359,16 @@ ${right.join("\n")}`);
 // ---------- projects ----------
 const PROJECTS = [
   {
-    file: "cueflow", name: "Cueflow", eyebrow: "INDEPENDENT PRODUCT · BETA", accent: C.mint,
+    file: "cueflow", name: "Cueflow", eyebrow: "INDEPENDENT PRODUCT · LIVE", accent: C.mint,
     tagline: "A macOS & Windows app made by a DJ, for DJs.",
-    desc: "Started as a tool to improve my own DJ workflow, now tested in beta by around ten DJs, from beginners to experienced users.",
+    desc: "Add a track, it's ready to play: Cueflow analyses it on the computer, then sends it to Rekordbox or Serato. The first app of a range of three.",
     bullets: [
-      "Desktop application for macOS and Windows",
-      "Product designed around real DJ workflows",
-      "Licence management and payment flows",
-      "Paid subscription with licence key activation",
+      "Local audio analysis: tempo, beat grid, key, structure",
+      "Hot cues sent to Rekordbox or Serato, after a backup",
+      "DJ set videos turned into clips cut on the bar",
+      "Paid subscription with Stripe and licence keys",
     ],
-    tags: ["macOS", "Windows", "Stripe", "Product development"],
+    tags: ["Electron", "Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Stripe"],
     link: { label: "Visit Cueflow", href: "https://cueflow.fr" },
   },
   {
@@ -383,6 +383,44 @@ const PROJECTS = [
     ],
     tags: ["React Native", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "Prisma", "Stripe"],
     link: { label: "Visit besta-app.fr", href: "https://besta-app.fr" },
+  },
+  {
+    file: "cueflow-fx", name: "Cueflow FX", eyebrow: "CUEFLOW RANGE · COMING SOON", accent: C.cream,
+    tagline: "A pad controller turned into a DJ effects station.",
+    desc: "A Mac app that captures the output of rekordbox or Serato, finds the tempo and adds rolls, echoes, build-ups and drops on the beat.",
+    bullets: [
+      "Real-time audio engine written in C++",
+      "8.9 ms of added latency, measured on a DDJ-FLX4",
+      "Tempo and beat found by listening to the master",
+      "Sets recorded with their effects, in 24-bit WAV",
+    ],
+    tags: ["C++20", "Objective-C++", "JUCE", "Core Audio", "CoreMIDI", "CMake"],
+    link: { label: "Discover Cueflow FX", href: "https://cueflow.fr/fx" },
+  },
+  {
+    file: "cueflow-rec", name: "Cueflow REC", eyebrow: "CUEFLOW RANGE · CLOSED TESTING", accent: C.peach,
+    tagline: "DJ sets recorded straight from the mixer.",
+    desc: "An iPhone and Android app that records the mixer's USB output, films the set with that same sound and cuts the best moments into clips.",
+    bullets: [
+      "Digital sound from the mixer, in 24-bit WAV",
+      "Recording resumes after a call or an unplugged cable",
+      "Clips found and cut on the phone, nothing sent online",
+      "Native recording core in Swift and Kotlin",
+    ],
+    tags: ["React Native", "Expo", "TypeScript", "Swift", "Kotlin"],
+    link: { label: "Discover Cueflow REC", href: "https://cueflow.fr/rec" },
+  },
+  {
+    file: "ilana", name: "Ilana", eyebrow: "PERSONAL PROJECT · OPEN SOURCE", accent: C.mintLight,
+    tagline: "Your forest, tree by tree.",
+    desc: "A web app that finds every tree of a forest plot in the French LiDAR HD survey, then gives an indicative range for timber volume and value.",
+    bullets: [
+      "Trees detected in the IGN point cloud",
+      "3D view fed live while the plot is being computed",
+      "Species, age and prices adjustable, with CSV export",
+    ],
+    tags: ["React", "TypeScript", "Three.js", "MapLibre", "Python", "FastAPI", "PostGIS", "Redis"],
+    link: { label: "View the code", href: "https://github.com/colasnaudi/Ilana" },
   },
   {
     file: "jobhunter", name: "Job Hunter", eyebrow: "PERSONAL PROJECT · LIVE", accent: C.peach2,
@@ -723,7 +761,7 @@ if (process.argv.includes("--stats")) {
 } else {
   write("header.svg", header());
   write("title-about.svg", section("01", "ABOUT", "Developer, co-founder, ", "and a bit of a designer."));
-  write("title-projects.svg", section("02", "SELECTED WORK", "Projects ", "in production", "."));
+  write("title-projects.svg", section("02", "SELECTED WORK", "Projects ", "in production", ", and in progress."));
   write("title-stack.svg", section("03", "TECH STACK", "My everyday ", "tools", "."));
   write("title-activity.svg", section("04", "GITHUB ACTIVITY", "What I've been ", "shipping", "."));
   write("footer.svg", footer());
